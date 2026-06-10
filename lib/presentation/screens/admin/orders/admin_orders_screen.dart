@@ -11,6 +11,7 @@ import '../../../providers/notifications_provider.dart';
 import '../../../providers/order_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
 import '../../../../core/utils/price_formatter.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminOrdersScreen extends StatefulWidget {
   const AdminOrdersScreen({super.key});
@@ -544,12 +545,7 @@ class _OrderAdminCardState extends State<_OrderAdminCard> {
                             // Sincronizar estado local del usuario (misma sesión)
                             context.read<OrderProvider>().updateStatus(o.id, next);
                           } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Error al actualizar el estado'),
-                                backgroundColor: AppColors.error,
-                              ),
-                            );
+                            AppToast.error(context, 'Error al actualizar el estado');
                           }
                         },
                         child: Container(
@@ -625,12 +621,7 @@ class _OrderAdminCardState extends State<_OrderAdminCard> {
               if (!mounted) return;
               setState(() => _updating = false);
               if (!ok) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Error al cancelar el pedido'),
-                    backgroundColor: AppColors.error,
-                  ),
-                );
+                AppToast.error(context, 'Error al cancelar el pedido');
               }
             },
             style: ElevatedButton.styleFrom(

@@ -9,6 +9,7 @@ import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/routes/app_router.dart';
 import '../../../providers/admin/admin_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminLoyaltyConfigScreen extends StatefulWidget {
   const AdminLoyaltyConfigScreen({super.key});
@@ -87,20 +88,7 @@ class _AdminLoyaltyConfigScreenState
         'referralBonusPoints':     referral,
       });
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Row(children: [
-            Icon(Icons.check_circle_rounded,
-                color: Colors.white, size: 18),
-            SizedBox(width: 10),
-            Text('Configuración guardada'),
-          ]),
-          backgroundColor: AppColors.success,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10)),
-        ),
-      );
+      AppToast.success(context, 'Configuración guardada');
     } catch (e) {
       setState(() =>
           _error = e.toString().replaceAll(RegExp(r'Exception:?\s*'), ''));

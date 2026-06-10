@@ -17,6 +17,7 @@ import '../../../providers/product_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
 import '../../../widgets/common/coffee_image.dart';
 import '../../../../core/utils/price_formatter.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminProductsScreen extends StatefulWidget {
   const AdminProductsScreen({super.key});
@@ -349,17 +350,15 @@ class _ProductAdminCardState extends State<_ProductAdminCard> {
       await api.patch(ApiEndpoints.toggleActive(p.id), data: {});
       widget.admin.editProduct(p.copyWith(isActive: !p.isActive));
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('${p.name} ${p.isActive ? "desactivado" : "activado"}'),
-          backgroundColor: p.isActive ? AppColors.error : AppColors.success,
-        ));
+        if (p.isActive) {
+          AppToast.error(context, '${p.name} desactivado');
+        } else {
+          AppToast.success(context, '${p.name} activado');
+        }
       }
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('No se pudo cambiar el estado del producto'),
-          backgroundColor: AppColors.error,
-        ));
+        AppToast.error(context, 'No se pudo cambiar el estado del producto');
       }
     }
   }
@@ -400,17 +399,11 @@ class _ProductAdminCardState extends State<_ProductAdminCard> {
                 await api.delete('/products/${widget.product.id}');
                 widget.admin.removeProduct(widget.product.id);
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                    content: Text('${widget.product.name} eliminado del catálogo'),
-                    backgroundColor: AppColors.espresso,
-                  ));
+                  AppToast.success(context, '${widget.product.name} eliminado del catálogo');
                 }
               } catch (_) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    content: Text('Error al eliminar el producto'),
-                    backgroundColor: AppColors.error,
-                  ));
+                  AppToast.error(context, 'Error al eliminar el producto');
                 }
               }
             },
@@ -508,10 +501,7 @@ class _AddProductSheetState extends State<_AddProductSheet> {
       setState(() => _uploadedImageUrl = url);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Error al subir imagen: ${e.toString()}'),
-          backgroundColor: AppColors.error,
-        ));
+        AppToast.error(context, 'Error al subir imagen: ${e.toString()}');
         setState(() { _imageFile = null; _uploadedImageUrl = null; });
       }
     } finally {
@@ -606,16 +596,10 @@ class _AddProductSheetState extends State<_AddProductSheet> {
       widget.admin.addProduct(newProduct);
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('$name agregado al catálogo'),
-        backgroundColor: AppColors.espresso,
-      ));
+      AppToast.success(context, '$name agregado al catálogo');
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Error al crear producto: ${e.toString()}'),
-          backgroundColor: AppColors.error,
-        ));
+        AppToast.error(context, 'Error al crear producto: ${e.toString()}');
       }
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -824,10 +808,7 @@ class _EditProductSheetState extends State<_EditProductSheet> {
       setState(() => _uploadedImageUrl = url as String?);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Error al subir imagen. Intenta de nuevo.'),
-          backgroundColor: AppColors.error,
-        ));
+        AppToast.error(context, 'Error al subir imagen. Intenta de nuevo.');
         setState(() => _imageFile = null);
       }
     } finally {
@@ -912,16 +893,10 @@ class _EditProductSheetState extends State<_EditProductSheet> {
 
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text('$name actualizado'),
-        backgroundColor: AppColors.espresso,
-      ));
+      AppToast.success(context, '$name actualizado');
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text('Error al actualizar: ${e.toString()}'),
-          backgroundColor: AppColors.error,
-        ));
+        AppToast.error(context, 'Error al actualizar: ${e.toString()}');
       }
     } finally {
       if (mounted) setState(() => _saving = false);

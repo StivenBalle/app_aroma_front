@@ -7,6 +7,7 @@ import '../../../core/network/api_endpoints.dart';
 import '../../../domain/entities/product.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/rating_provider.dart';
+import '../../../core/utils/app_toast.dart';
 
 class RatingBottomSheet extends StatefulWidget {
   final Product product;
@@ -41,9 +42,7 @@ class _RatingBottomSheetState extends State<RatingBottomSheet> {
 
   Future<void> _submit() async {
     if (_selected == 0) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Selecciona al menos 1 estrella')),
-      );
+      AppToast.warning(context, 'Selecciona al menos 1 estrella');
       return;
     }
     setState(() => _submitting = true);
@@ -78,14 +77,9 @@ class _RatingBottomSheetState extends State<RatingBottomSheet> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _submitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString().contains('Ya calificaste')
-              ? 'Ya calificaste este producto'
-              : 'Error al enviar la reseña. Intenta de nuevo.'),
-          backgroundColor: AppColors.error,
-        ),
-      );
+      AppToast.error(context, e.toString().contains('Ya calificaste')
+          ? 'Ya calificaste este producto'
+          : 'Error al enviar la reseña. Intenta de nuevo.');
     }
   }
 

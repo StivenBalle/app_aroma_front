@@ -16,6 +16,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/loyalty_provider.dart';
 import '../../widgets/common/app_logo.dart';
 import '../../widgets/common/custom_text_field.dart';
+import '../../../core/utils/app_toast.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -82,11 +83,7 @@ class _ProfileHeaderState extends State<_ProfileHeader> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-              content: Text('Error al subir la foto'),
-              backgroundColor: AppColors.error),
-        );
+        AppToast.error(context, 'Error al subir la foto');
       }
     } finally {
       if (mounted) setState(() => _uploadingAvatar = false);
@@ -314,12 +311,7 @@ class _ProfileHeaderState extends State<_ProfileHeader> {
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.of(context).pop();
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Perfil actualizado'),
-                        backgroundColor: AppColors.espresso,
-                      ),
-                    );
+                    AppToast.success(context, 'Perfil actualizado');
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.transparent,
@@ -576,13 +568,7 @@ class _MenuSection extends StatelessWidget {
                             await auth.refreshUser();
                             if (ctx.mounted) {
                               Navigator.of(ctx).pop();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Perfil actualizado'),
-                                  backgroundColor: AppColors.success,
-                                  behavior: SnackBarBehavior.floating,
-                                ),
-                              );
+                              AppToast.success(context, 'Perfil actualizado');
                             }
                           } on DioException catch (e) {
                             setModal(() {
@@ -740,12 +726,7 @@ class _ChangePasswordSheetState extends State<_ChangePasswordSheet> {
       );
       if (!mounted) return;
       Navigator.of(context).pop();
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Contraseña actualizada correctamente'),
-          backgroundColor: AppColors.success,
-        ),
-      );
+      AppToast.success(context, 'Contraseña actualizada correctamente');
     } on DioException catch (e) {
       final msg = e.response?.data?['message'] ??
           'Error al cambiar la contraseña';
@@ -926,16 +907,7 @@ class _ReferralBadge extends StatelessWidget {
       onTap: () async {
         await Clipboard.setData(ClipboardData(text: code));
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('Código copiado al portapapeles'),
-              backgroundColor: AppColors.espresso,
-              behavior: SnackBarBehavior.floating,
-              duration: const Duration(seconds: 2),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10)),
-            ),
-          );
+          AppToast.success(context, 'Código copiado al portapapeles');
         }
       },
       child: Container(

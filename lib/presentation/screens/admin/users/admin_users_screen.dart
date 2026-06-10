@@ -8,6 +8,7 @@ import '../../../../core/routes/app_router.dart';
 import '../../../../domain/entities/user.dart';
 import '../../../providers/admin/admin_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminUsersScreen extends StatefulWidget {
   const AdminUsersScreen({super.key});
@@ -312,16 +313,7 @@ class _UserCard extends StatelessWidget {
     if (user.isAdmin) {
       final adminCount = admin.users.where((u) => u.isAdmin).length;
       if (adminCount <= 1) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: const Text(
-                'No puedes quitar el rol de admin al único administrador.'),
-            backgroundColor: AppColors.error,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10)),
-          ),
-        );
+        AppToast.error(context, 'No puedes quitar el rol de admin al único administrador.');
         return;
       }
     }
@@ -352,12 +344,7 @@ class _UserCard extends StatelessWidget {
                 admin.toggleUserRole(user.id);
               } catch (_) {
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Error al cambiar el rol'),
-                      backgroundColor: AppColors.error,
-                    ),
-                  );
+                  AppToast.error(context, 'Error al cambiar el rol');
                 }
               }
             },
@@ -382,12 +369,7 @@ class _UserCard extends StatelessWidget {
       admin.toggleUserBlock(user.id);
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Error al cambiar el estado del usuario'),
-            backgroundColor: AppColors.error,
-          ),
-        );
+        AppToast.error(context, 'Error al cambiar el estado del usuario');
       }
     }
   }

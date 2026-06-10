@@ -11,6 +11,7 @@ import '../../../domain/entities/promo.dart';
 import '../../providers/cart_provider.dart';
 import '../common/smart_dots_indicator.dart';
 import '../../../core/utils/price_formatter.dart';
+import '../../../core/utils/app_toast.dart';
 
 class PromoCarousel extends StatefulWidget {
   const PromoCarousel({super.key});
@@ -382,17 +383,7 @@ class _PromoCard extends StatelessWidget {
                           onTap: () {
                             cart.addItem(p, p.sizes.first,
                                 unitPrice: promo.discountedPrice);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                    '${p.name} agregado · ${PriceFormatter.format(promo.discountedPrice)}'),
-                                backgroundColor: AppColors.espresso,
-                                behavior: SnackBarBehavior.floating,
-                                shape: RoundedRectangleBorder(
-                                    borderRadius:
-                                        BorderRadius.circular(12)),
-                              ),
-                            );
+                            AppToast.success(context, '${p.name} agregado · ${PriceFormatter.format(promo.discountedPrice)}');
                           },
                           child: Container(
                             padding: const EdgeInsets.all(10),

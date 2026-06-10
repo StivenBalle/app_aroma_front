@@ -21,6 +21,7 @@ dependencies:
 
   # UI
   shimmer: ^3.0.0
+  toastification: ^2.3.0
 
   # Auth
   google_sign_in: ^6.2.1

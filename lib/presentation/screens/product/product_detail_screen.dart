@@ -15,6 +15,7 @@ import '../../widgets/common/rating_bottom_sheet.dart';
 import '../../widgets/common/thank_you_dialog.dart';
 import '../../providers/auth_provider.dart';
 import '../../../core/utils/price_formatter.dart';
+import '../../../core/utils/app_toast.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   final Product product;
@@ -64,15 +65,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             notes: notes,
           );
         }
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('${widget.product.name} agregado al carrito'),
-            backgroundColor: AppColors.primary,
-            behavior: SnackBarBehavior.floating,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          ),
-        );
+        AppToast.success(context, '${widget.product.name} agregado al carrito');
         context.pop();
       },
     );

@@ -23,6 +23,7 @@ import '../../widgets/home/product_card.dart';
 import '../../widgets/common/smart_dots_indicator.dart';
 import '../../widgets/home/promo_carousel.dart';
 import '../../../core/utils/price_formatter.dart';
+import '../../../core/utils/app_toast.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -173,12 +174,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   GestureDetector(
                     onTap: () {
                       Clipboard.setData(ClipboardData(text: code));
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Código copiado al portapapeles'),
-                          duration: Duration(seconds: 2),
-                        ),
-                      );
+                      AppToast.success(context, 'Código copiado al portapapeles');
                     },
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,

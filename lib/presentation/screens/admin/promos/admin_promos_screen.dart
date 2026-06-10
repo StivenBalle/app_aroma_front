@@ -13,6 +13,7 @@ import '../../../providers/admin/admin_provider.dart';
 import '../../../providers/product_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
 import '../../../../domain/entities/product.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminPromosScreen extends StatefulWidget {
   const AdminPromosScreen({super.key});
@@ -51,11 +52,9 @@ class _AdminPromosScreenState extends State<AdminPromosScreen> {
       final api = context.read<ApiClient>();
       await api.delete('${ApiEndpoints.promos}/$id');
       setState(() => _promos.removeWhere((p) => p['id'] == id));
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Promo de $name eliminada'), backgroundColor: AppColors.error));
+      if (mounted) AppToast.error(context, 'Promo de $name eliminada');
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Error al eliminar'), backgroundColor: AppColors.error));
+      if (mounted) AppToast.error(context, 'Error al eliminar');
     }
   }
 

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/network/api_client.dart';
 import '../../providers/loyalty_provider.dart';
+import '../../../core/utils/app_toast.dart';
 
 class LoyaltyScreen extends StatefulWidget {
   const LoyaltyScreen({super.key});
@@ -324,15 +325,7 @@ class _RewardCard extends StatelessWidget {
                 _showRedemptionSuccess(context, reward, result.code, result.expiresAt);
               } catch (e) {
                 if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(e.toString().replaceAll('Exception: ', '')),
-                    backgroundColor: AppColors.error,
-                    behavior: SnackBarBehavior.floating,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
-                  ),
-                );
+                AppToast.error(context, e.toString().replaceAll('Exception: ', ''));
               }
             },
             style: ElevatedButton.styleFrom(

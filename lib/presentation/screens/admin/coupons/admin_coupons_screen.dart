@@ -10,6 +10,7 @@ import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/routes/app_router.dart';
 import '../../../providers/admin/admin_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminCouponsScreen extends StatefulWidget {
   const AdminCouponsScreen({super.key});
@@ -48,8 +49,7 @@ class _AdminCouponsScreenState extends State<AdminCouponsScreen> {
       final api = context.read<ApiClient>();
       await api.delete('${ApiEndpoints.adminCoupons}/$id');
       setState(() => _coupons.removeWhere((c) => c['id'] == id));
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Cupón $code eliminado'), backgroundColor: AppColors.error));
+      if (mounted) AppToast.error(context, 'Cupón $code eliminado');
     } catch (_) {}
   }
 

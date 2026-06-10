@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../providers/notifications_provider.dart';
 import '../../providers/order_provider.dart';
+import '../../../core/utils/app_toast.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -20,15 +21,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     await context.read<OrderProvider>().silentRefresh();
     if (!mounted) return;
     setState(() => _refreshing = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Notificaciones actualizadas'),
-        backgroundColor: AppColors.espresso,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-    );
+    AppToast.success(context, 'Notificaciones actualizadas');
   }
 
   @override

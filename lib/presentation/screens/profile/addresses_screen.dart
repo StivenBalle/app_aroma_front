@@ -6,6 +6,7 @@ import '../../../core/constants/app_colors.dart';
 import '../../../domain/entities/address.dart';
 import '../../providers/address_provider.dart';
 import '../../widgets/common/custom_button.dart';
+import '../../../core/utils/app_toast.dart';
 
 class AddressesScreen extends StatefulWidget {
   const AddressesScreen({super.key});
@@ -203,12 +204,7 @@ class _AddressesScreenState extends State<AddressesScreen> {
                       onDelete: () async {
                         final ok = await addrProvider.delete(addr.id);
                         if (!ok && context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Error al eliminar dirección'),
-                              backgroundColor: AppColors.error,
-                            ),
-                          );
+                          AppToast.error(context, 'Error al eliminar dirección');
                         }
                       },
                       onEdit: () => _showFormSheet(context, address: addr),

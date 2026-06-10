@@ -9,6 +9,7 @@ import '../../../core/network/api_endpoints.dart';
 import '../../../core/routes/app_router.dart';
 import '../../widgets/common/app_logo.dart';
 import '../../widgets/common/custom_button.dart';
+import '../../../core/utils/app_toast.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -100,18 +101,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       );
       _countdownTimer?.cancel();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Row(children: [
-            Icon(Icons.check_circle_rounded, color: Colors.white, size: 18),
-            SizedBox(width: 10),
-            Text('Contraseña actualizada. Inicia sesión.'),
-          ]),
-          backgroundColor: AppColors.success,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        ),
-      );
+      AppToast.success(context, 'Contraseña actualizada. Inicia sesión.');
       context.go(AppRoutes.login);
     } on DioException catch (e) {
       final msg = e.response?.data?['message'] ?? 'Código inválido o expirado';

@@ -9,6 +9,7 @@ import '../../../../core/network/api_endpoints.dart';
 import '../../../../core/routes/app_router.dart';
 import '../../../providers/admin/admin_provider.dart';
 import '../../../widgets/admin/admin_bottom_nav.dart';
+import '../../../../core/utils/app_toast.dart';
 
 class AdminRedemptionsScreen extends StatefulWidget {
   const AdminRedemptionsScreen({super.key});
@@ -102,30 +103,10 @@ class _AdminRedemptionsScreenState extends State<AdminRedemptionsScreen>
         _codeCtrl.clear();
       });
       _loadList();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Row(children: [
-            const Icon(Icons.check_circle_rounded,
-                color: Colors.white, size: 18),
-            const SizedBox(width: 8),
-            Expanded(child: Text(msg)),
-          ]),
-          backgroundColor: AppColors.success,
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10)),
-        ),
-      );
+      AppToast.success(context, msg);
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-              e.toString().replaceAll(RegExp(r'Exception:?\s*'), '')),
-          backgroundColor: AppColors.error,
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      AppToast.error(context, e.toString().replaceAll(RegExp(r'Exception:?\s*'), ''));
     } finally {
       if (mounted) setState(() => _confirming = false);
     }

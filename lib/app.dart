@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:toastification/toastification.dart';
 import 'core/network/api_client.dart';
 import 'core/routes/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -19,10 +20,6 @@ import 'presentation/providers/rating_provider.dart';
 import 'presentation/providers/google_auth_provider.dart';
 import 'presentation/providers/admin/admin_provider.dart';
 import 'presentation/providers/address_provider.dart';
-
-/// Clave global para mostrar SnackBars desde fuera del árbol de widgets.
-final GlobalKey<ScaffoldMessengerState> rootMessengerKey =
-    GlobalKey<ScaffoldMessengerState>();
 
 class AromaApp extends StatefulWidget {
   const AromaApp({super.key});
@@ -53,15 +50,15 @@ class _AromaAppState extends State<AromaApp> {
       await _favsProvider.clear();
       _cartProvider.clear();
       await _authProvider.logout();
-      rootMessengerKey.currentState?.showSnackBar(
-        SnackBar(
-          content: Text(message),
-          backgroundColor: Colors.red.shade700,
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 4),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        ),
+      toastification.show(
+        type: ToastificationType.error,
+        style: ToastificationStyle.flatColored,
+        title: Text(message),
+        autoCloseDuration: const Duration(seconds: 4),
+        alignment: Alignment.bottomCenter,
+        showProgressBar: false,
+        closeOnClick: true,
+        dragToClose: true,
       );
       appRouter.go('/login');
     };
@@ -124,12 +121,13 @@ class _AromaAppState extends State<AromaApp> {
         // ── Admin (local para panel) ──────────────────────────────────────
         ChangeNotifierProvider(create: (_) => AdminProvider()),
       ],
-      child: MaterialApp.router(
-        title: 'Aroma de la Serranía',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        routerConfig: appRouter,
-        scaffoldMessengerKey: rootMessengerKey,
+      child: ToastificationWrapper(
+        child: MaterialApp.router(
+          title: 'Aroma de la Serranía',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.lightTheme,
+          routerConfig: appRouter,
+        ),
       ),
     );
   }

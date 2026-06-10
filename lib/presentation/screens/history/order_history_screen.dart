@@ -14,6 +14,7 @@ import '../../widgets/common/coffee_image.dart';
 import '../../../core/utils/price_formatter.dart';
 import '../../widgets/common/rating_bottom_sheet.dart';
 import '../../widgets/common/thank_you_dialog.dart';
+import '../../../core/utils/app_toast.dart';
 
 class OrderHistoryScreen extends StatefulWidget {
   const OrderHistoryScreen({super.key});
@@ -516,20 +517,7 @@ class _OrderCard extends StatelessWidget {
         cart.addItem(item.product, item.selectedSize);
       }
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text('Productos agregados al carrito'),
-        backgroundColor: AppColors.espresso,
-        behavior: SnackBarBehavior.floating,
-        shape:
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        action: SnackBarAction(
-          label: 'Ver carrito',
-          textColor: AppColors.goldLight,
-          onPressed: () => context.push(AppRoutes.cart),
-        ),
-      ),
-    );
+    AppToast.success(context, 'Productos agregados al carrito');
   }
 
   String _formatDate(DateTime dt) {

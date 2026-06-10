@@ -15,6 +15,7 @@ import '../../providers/admin/admin_provider.dart';
 import '../../providers/product_provider.dart';
 import '../../widgets/common/custom_button.dart';
 import '../../../core/utils/price_formatter.dart';
+import '../../../core/utils/app_toast.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -120,11 +121,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _placing = false);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(e.toString()),
-        backgroundColor: AppColors.error,
-        behavior: SnackBarBehavior.floating,
-      ));
+      AppToast.error(context, e.toString());
     }
   }
 

@@ -8,6 +8,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/admin/admin_provider.dart';
 import '../../widgets/common/custom_button.dart';
 import '../../widgets/common/custom_text_field.dart';
+import '../../../core/utils/app_toast.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -48,9 +49,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
     if (!_termsAccepted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Acepta los términos y condiciones')),
-      );
+      AppToast.warning(context, 'Acepta los términos y condiciones');
       return;
     }
     final auth  = context.read<AuthProvider>();
